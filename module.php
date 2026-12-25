@@ -46,4 +46,34 @@ return new class extends AbstractModule implements ModuleCustomInterface {
         return __DIR__ . '/resources/';
     }
 
+    /**
+     * The version of this module.
+     *
+     * @return string
+     */
+    public function customModuleVersion(): string
+    {
+        return '1.0.0';
+    }
+
+    /**
+     * A URL that will provide the latest version of this module.
+     *
+     * @return string
+     */
+    public function customModuleLatestVersionUrl(): string
+    {
+        return 'https://github.com/tronsmit/fam-nav-parents-last/raw/main/latest-version.txt';
+    }
+
+    /**
+     * Where to get support for this module.
+     *
+     * @return string
+     */
+    public function customModuleSupportUrl(): string
+    {
+        return 'https://github.com/tronsmit/fam-nav-parents-last';
+    }
+
 };
