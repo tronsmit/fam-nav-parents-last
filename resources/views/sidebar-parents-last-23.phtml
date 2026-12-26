@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+use Fisharebest\Webtrees\Individual;
+use Fisharebest\Webtrees\Services\RelationshipService;
+
+/**
+ * @var Individual          $individual
+ * @var RelationshipService $relationship_service
+ */
+
+$first_groups  = [];
+$parent_groups = [];
+
+foreach ($relationship_service->familyGroups($individual) as $group) {
+    if ($group['type'] === 'FAMC') {
+        $parent_groups[] = $group;
+    } else {
+        $first_groups[] = $group;
+    }
+}
+
+?>
+<div class="wt-sidebar-content wt-sidebar-family-navigator">
+    <?php foreach ([...$first_groups, ...$parent_groups] as $group) : ?>
+        <?= view('modules/family-nav/sidebar-family', [
+            'label'                => $group['label'],
+            'path'                 => $group['path'],
+            'relationship_service' => $relationship_service,
+        ]) ?>
+    <?php endforeach ?>
+</div>

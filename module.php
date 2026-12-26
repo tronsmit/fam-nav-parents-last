@@ -11,6 +11,7 @@ namespace MyCustomNamespace;
 use Fisharebest\Webtrees\Module\AbstractModule;
 use Fisharebest\Webtrees\Module\ModuleCustomInterface;
 use Fisharebest\Webtrees\Module\ModuleCustomTrait;
+use Fisharebest\Webtrees\Services\RelationshipService;
 use Fisharebest\Webtrees\View;
 
 return new class extends AbstractModule implements ModuleCustomInterface {
@@ -33,7 +34,13 @@ return new class extends AbstractModule implements ModuleCustomInterface {
         View::registerNamespace($this->name(), $this->resourcesFolder() . 'views/');
 
         // Replace an existing view with our own version.
-        View::registerCustomView('::modules/family_nav/sidebar', $this->name() . '::sidebar-parents-last');
+        if (method_exists(RelationshipService::class, 'familyGroups')) {
+            // webtrees 2.3+
+            View::registerCustomView('::modules/family-nav/sidebar', $this->name() . '::sidebar-parents-last-23');
+        } else {
+            // webtrees 2.2
+            View::registerCustomView('::modules/family_nav/sidebar', $this->name() . '::sidebar-parents-last');
+        }
     }
 
     /**
